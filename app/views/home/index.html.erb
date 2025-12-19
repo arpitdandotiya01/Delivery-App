@@ -1,0 +1,24 @@
+<h1>Welcome to Delivery App</h1>
+
+<% if current_user.delivery_partner? %>
+  <% link_to "My Deliveries", delivery_orders_path %>
+<% end %>
+
+<% if current_user %>
+  <p>Hello, <%= current_user.name %>!</p>
+
+  <%if current_user.admin? %>
+    <% link_to "Admin Dashboard", admin_dashboard_path %>
+  <%end%>
+
+  <% if current_user.customer? %>
+    <%= link_to "My Orders", orders_path %>
+    <%= link_to "Place Order", new_order_path %>
+  <% end %>
+
+  <br><br>
+  <%= button_to "Logout", logout_path, method: :delete %>
+<% else %>
+  <%= link_to "Login", login_path %> |
+  <%= link_to "Sign Up", signup_path %>
+<% end %>

@@ -1,0 +1,9 @@
+<h2>My Orders</h2>
+<ul>
+    <% @orders.each do |order| %>
+        <li>
+        Order ID: <%= order.id %>, Status: <%= order.status %>, Customer ID: <%= order.customer_id %>, Delivery Partner ID: <%= order.delivery_partner_id %>
+        </li>
+    <% end %>
+</ul>
+<%= link_to 'Create New Order', new_order_path %>

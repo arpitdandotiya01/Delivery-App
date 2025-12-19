@@ -1,0 +1,24 @@
+<h2>My Deliveries</h2>
+<table border="1">
+  <tr>
+    <th>Order ID</th>
+    <th>Customer Name</th>
+    <th>Status</th>
+    <th>Actions</th>
+  </tr>
+
+  <% @orders.each do |order| %>
+    <tr>
+      <td><%= order.id %></td>
+      <td><%= order.customer.name %></td>
+      <td><%= order.status %></td>
+      <td>
+        <% if order.status != "delivered" %>
+          <%= button_to "Mark as Delivered", delivery_order_path(order), method: :patch %>
+        <% else %>
+          Delivered
+        <% end %>
+      </td>
+    </tr>
+  <% end %>
+</table>

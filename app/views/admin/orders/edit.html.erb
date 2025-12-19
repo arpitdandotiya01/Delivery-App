@@ -1,0 +1,15 @@
+<h2>Assign Delivery Partner</h2>
+
+<p>Order ID: <%= @order.id %></p>s  
+
+<%= form_with model: @order, url: admin_order_path(@order), method: :patch do |form| %>
+    <div>
+        <%= form.label :delivery_partner_id, "Select Delivery Partner:" %>
+        <%= form.select :delivery_partner_id, @delivery_partners.map { |u| [u.name, u.id] }, prompt: "Choose a delivery partner" %>
+    </div>
+    <div>
+        <%= form.submit "Assign Delivery Partner" %>
+    </div>
+<% end %>
+<br>
+<%= link_to "Back to Orders", admin_orders_path %>
